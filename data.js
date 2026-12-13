@@ -1,10 +1,10 @@
-/* data.js —— 站点关键词数据库，后续扩充只改这里 */
+/*站点关键词数据库*/
 window.SITE_DB = [
     /* ========== 游戏 ========== */
     {
         name: "我的世界",
         aliases: ["MC", "Minecraft", "当个创世神", "麦块", "方块世界"],
-        desc: "沙盒建造游戏，外号「MC」「当个创世神」说的都是它。",
+        desc: "著名的像素沙盒建造游戏。",
         links: [
             { label: "国际官网", url: "https://www.minecraft.net/zh-hans" },
             { label: "网易中国版", url: "https://mc.163.com/" }

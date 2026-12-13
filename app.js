@@ -1,4 +1,4 @@
-/* app.js —— 搜索与渲染主逻辑 */
+/* app.js */
 (function () {
     "use strict";
 
@@ -26,7 +26,7 @@
         });
     }
 
-    /* 子序列匹配：如 "mc" 可命中 "minecraft" */
+    /* 子序列匹配 */
     function isSubsequence(needle, hay) {
         var i = 0;
         for (var j = 0; j < hay.length && i < needle.length; j++) {
@@ -35,7 +35,7 @@
         return i === needle.length;
     }
 
-    /* 打分：名称 100 / 外号 90 / 描述 20，精确 > 前缀 > 包含 > 模糊 */
+    /* 打分 */
     function scoreSite(site, nq) {
         var best = 0;
 
@@ -140,7 +140,7 @@
         renderList(scored.slice(0, MAX_RESULTS).map(function (x) { return x.site; }));
     }
 
-    /* 显示全部：平铺渲染整个数据库，不受 MAX_RESULTS 限制 */
+    /* 显示全部 */
     function showAll() {
         if (!SITE_DB.length) {
             resultsEl.innerHTML =

@@ -32,7 +32,7 @@
             cursor: pointer;
             padding: 10px 20px;
             font-size: 16px;
-            transition: background-color 0.3s, box-shadow 0.3s;
+            transition: background-color 0.3s,color 0.3s, box-shadow 0.3s;
         }
         button:hover {
             background-color: #1f4e69;
@@ -55,8 +55,7 @@
             text-decoration: none;
         }
         .link-card:hover {
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
         }
         .link-card h3 {
             margin: 0;
@@ -100,18 +99,32 @@
             gap: 8px;
         }
         .link-row a {
-            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            padding: 6px 10px;
             font-size: 13px;
-            color: #ffffff;
-            background-color: #279add;
-            border: 1px solid #1f4e69;
-            border-radius: 4px;
-            padding: 5px 12px;
+            color:#279add;
+            background-color:transparent;
+            border: 1px solid #279add;
             text-decoration: none;
-            transition: background-color 0.3s;
+            transition: all 0.3s ease;
+        }
+        .link-row a::before{
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color:#279add;
+            transition: all 0.3s ease;
+            z-index: -1;
         }
         .link-row a:hover {
-            background-color: #1f4e69;
+            color: white;
+        }
+        .link-row a:hover::before {
+            left: 0;
         }
         .empty {
             margin-top: 14px;
@@ -131,6 +144,7 @@
             border: 1px solid #555;
             box-shadow: none;
             border-radius: none;
+            transition: all 0.3s;
         }
         input[type="search"]:focus {
             outline: none;
@@ -197,7 +211,7 @@
         <button id="show-all-btn" class="mini-btn" type="button">显示全部</button>
     </div>
     <div id="results">
-        <!-- 当这里没有结果时，只显示"没有找到相关网站..."或"搜索一个试试！" -->
+        <!-- 当这里没有结果 -->
         <span class="hint">搜索一个试试！</span>
     </div>
     <div class="foot">
